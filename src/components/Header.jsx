@@ -10,7 +10,6 @@ const Header = () => {
 		const { user } = state.userState;
 		return user;
 	});
-	console.log(userState.username);
 	const dispatch = useDispatch();
 	const handleLogOut = () => {
 		dispatch(clearCart());

@@ -1,6 +1,16 @@
 import { useSelector } from 'react-redux';
 import { CartTotals, CheckoutForm, SectionTitle } from '../components';
-import { Link } from 'react-router-dom';
+import { Link, redirect } from 'react-router-dom';
+import { toast } from 'react-toastify';
+
+export const loader = (store) => () => {
+	const user = store.getState().userState.user;
+	if (!user) {
+		toast.warning('We Need To get you logged in');
+		return redirect('/login');
+	}
+	console.log(user);
+};
 
 const Checkout = () => {
 	const numItemsInCart = useSelector((state) => state.cartState.numItemsInCart);

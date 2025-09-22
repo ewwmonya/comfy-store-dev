@@ -1,3 +1,4 @@
+import { useSelector } from 'react-redux';
 import { NavLink } from 'react-router-dom';
 
 const links = [
@@ -9,10 +10,30 @@ const links = [
 	{ id: 6, url: 'orders', text: 'orders' },
 ];
 const NavLinks = () => {
+	const user = useSelector((state) => state.userState.user);
+	const filtered = links.filter((link) => link.text !== 'checkout');
+	if (!user) {
+		return (
+			<>
+				{filtered.map((link) => {
+					const { url, text, id } = link;
+
+					return (
+						<li key={id}>
+							<NavLink to={url} className='capitalize '>
+								{text}
+							</NavLink>
+						</li>
+					);
+				})}
+			</>
+		);
+	}
 	return (
 		<>
 			{links.map((link) => {
 				const { url, text, id } = link;
+
 				return (
 					<li key={id}>
 						<NavLink to={url} className='capitalize '>

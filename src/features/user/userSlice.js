@@ -14,6 +14,7 @@ const themes = {
 
 const getThemeFromLocalStr = () => {
 	const theme = localStorage.getItem('theme') || themes.wireframe;
+	document.documentElement.setAttribute('data-theme', theme);
 	return theme;
 };
 const getUserFromLocalStorage = () => {
@@ -45,7 +46,6 @@ const userSlice = createSlice({
 			const { night, wireframe } = themes;
 			state.theme = state.theme === wireframe ? night : wireframe;
 			document.documentElement.setAttribute('data-theme', state.theme);
-			console.log(state.theme);
 			localStorage.setItem('theme', state.theme);
 		},
 	},

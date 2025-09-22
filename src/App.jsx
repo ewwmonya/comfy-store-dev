@@ -15,6 +15,7 @@ import {
 import { ErrorElement } from './components';
 
 // loaders
+import { loader as checkoutLoader } from './pages/Checkout';
 import { loader as landingLoader } from './pages/Landing';
 import { loader as productLoader } from './pages/SingleProduct';
 import { loader as productsLoader } from './pages/Products';
@@ -58,6 +59,7 @@ const router = createBrowserRouter([
 			{
 				path: 'checkout',
 				element: <Checkout />,
+				loader: checkoutLoader(store),
 			},
 			{
 				path: 'orders',
