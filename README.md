@@ -3753,8 +3753,6 @@ const Cart = () => {
 };
 ```
 
-## im here
-
 ## Challenge (43) - Register User
 
 - [API DOCS](https://documenter.getpostman.com/view/18152321/2s9Xy5KpTi)
@@ -4148,6 +4146,8 @@ export const loader = (store) => async () => {
 	return null;
 };
 ```
+
+## im here
 
 ## Challenge (49) - CheckoutForm
 
